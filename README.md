@@ -30,6 +30,18 @@ Themes are ranked by 1-2 star reviews, because that is where the pain is. Featur
 
 **Fee issue identified:** users don't understand what gets deducted when they sell shares. Brokerage, the DP charge on every delivery sell, and statutory levies (STT, stamp duty, exchange and SEBI fees, GST) are not seen together before the order, so the amount credited looks wrong. One user bought at ₹200, sold at ₹220 and got around ₹177. Another wrote: "Whenever I sell stocks, the per-order charges and other deductions are not clearly displayed." Brokerage comes up in 94 of the 248 charge reviews.
 
+### Proof the two actions ran (4 Dec 2026)
+
+Both actions were approved in the app and written to my own Google account.
+
+**Google Doc entry** (append_to_doc): a dated entry with date, top_themes, weekly_pulse, identified_fee_issue, explanation_bullets and source_links.
+
+![Google Doc entry](docs/screenshots/google_doc_entry.png)
+
+**Gmail draft** (create_email_draft): subject "Weekly Product Pulse + Customer Clarification — 4 Dec 2026", body = pulse + fee explainer. Saved as a draft, not sent.
+
+![Gmail draft](docs/screenshots/gmail_draft.png)
+
 Full outputs: [weekly pulse](docs/weekly_pulse.md), [fee explainer](docs/fee_explainer.md), [Doc entry](docs/doc_entry.json), [email draft](docs/email_draft.txt), [analysis](docs/analysis.json).
 
 ## How it works
