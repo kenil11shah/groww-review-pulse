@@ -45,6 +45,9 @@ const sample = readReviews(SAMPLE_CSV);
   t('no reviewer name column', !/name|user/i.test(SAMPLE_CSV.split('\n')[0]));
   t('no emails or phone numbers in text', sample.every(r => maskPII(r.text) === r.text));
   t('public copy matches data copy', readFileSync(new URL('../public/reviews_sample.csv', import.meta.url), 'utf8') === SAMPLE_CSV);
+  t('bundled data matches data/ files', readFileSync(new URL('../data/reviews_sample.csv', import.meta.url), 'utf8') === SAMPLE_CSV
+    && JSON.stringify(JSON.parse(readFileSync(new URL('../data/full_window_stats.json', import.meta.url), 'utf8'))) === JSON.stringify(FULL_STATS)
+    && JSON.stringify(JSON.parse(readFileSync(new URL('../data/fee_facts.json', import.meta.url), 'utf8'))) === JSON.stringify(FEE_FACTS));
   t('unique review ids', new Set(sample.map(r => r.review_id)).size === sample.length);
 }
 

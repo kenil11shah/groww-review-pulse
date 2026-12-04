@@ -6,7 +6,8 @@
   "private": true,
   "engines": { "node": ">=18" },
   "scripts": {
-    "dev": "node server.js",
+    "dev": "node scripts/dev-server.js",
+    "build:data": "node scripts/build-data.js",
     "test": "node tests/run-tests.js",
     "pulse": "node scripts/make-pulse.js",
     "mcp:demo": "node scripts/mcp-client.js"
