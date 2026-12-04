@@ -1,0 +1,16 @@
+{
+  "name": "groww-review-pulse",
+  "version": "1.0.0",
+  "description": "Turns Groww Play Store reviews into a weekly product pulse and a facts-only fee explainer, then appends to a Google Doc and saves a Gmail draft through an approval-gated MCP server.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "node server.js",
+    "test": "node tests/run-tests.js",
+    "pulse": "node scripts/make-pulse.js",
+    "mcp:demo": "node scripts/mcp-client.js"
+  },
+  "author": "Kenil Shah",
+  "license": "MIT"
+}
