@@ -1,0 +1,42 @@
+[
+  {
+    "id": "S1",
+    "title": "Groww app on Google Play (public reviews used as input)",
+    "url": "https://play.google.com/store/apps/details?id=com.nextbillion.groww",
+    "publisher": "Google Play",
+    "type": "input data",
+    "last_checked": "2026-12-04"
+  },
+  {
+    "id": "S2",
+    "title": "Groww pricing: stocks (brokerage, DP charges, STT, stamp duty, exchange and SEBI charges, GST)",
+    "url": "https://groww.in/pricing/stocks",
+    "publisher": "Groww",
+    "type": "official",
+    "last_checked": "2026-12-04"
+  },
+  {
+    "id": "S3",
+    "title": "NSE: Basic FAQs on Secondary Market (tariff sheet, contract note within 24 hours, brokerage cap)",
+    "url": "https://nsearchives.nseindia.com/web/sites/default/files/2023-02/Basic%20FAQs%20on%20Secondary%20Market.pdf",
+    "publisher": "National Stock Exchange of India",
+    "type": "official",
+    "last_checked": "2026-12-04"
+  },
+  {
+    "id": "S4",
+    "title": "Groww Help: What are the different charges mentioned in the report?",
+    "url": "https://groww.in/help/brokerage-and-taxes/charges-for-delivery/what-are-the-different-charges-mentioned-in-the-report",
+    "publisher": "Groww",
+    "type": "official",
+    "last_checked": "2026-12-04"
+  },
+  {
+    "id": "S5",
+    "title": "Groww Help: What is the charge for buy order (delivery)? (GST not applied to STT or stamp duty)",
+    "url": "https://groww.in/help/stocks,-f&o,-ipo-&-mtf/sx-pricing/what-is-the-charge-for-buy-order-delivery",
+    "publisher": "Groww",
+    "type": "official",
+    "last_checked": "2026-12-04"
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "source": "Google Play Store, Groww app (com.nextbillion.groww), public reviews, India store, English UI, sorted by newest",
+  "collected_on": "2026-12-04",
+  "window": {
+    "from": "2026-09-11",
+    "to": "2026-12-03",
+    "weeks": 12
+  },
+  "reviews_collected_raw": 11400,
+  "reviews_in_window": 10923,
+  "average_rating": 4.43,
+  "rating_counts": {
+    "1": 1100,
+    "2": 153,
+    "3": 267,
+    "4": 879,
+    "5": 8524
+  },
+  "reviews_with_5_plus_words": 2692,
+  "theme_method": "Keyword rules in lib/themes.js run on every review with 5+ words. A review can match more than one theme. 'neg' = rating 1 or 2.",
+  "themes": {
+    "app_reliability": {
+      "label": "App speed, bugs and order execution",
+      "reviews": 319,
+      "neg": 227,
+      "avg_rating": 1.98
+    },
+    "customer_support": {
+      "label": "Customer support response",
+      "reviews": 278,
+      "neg": 211,
+      "avg_rating": 1.85
+    },
+    "charges": {
+      "label": "Charges and deductions",
+      "reviews": 248,
+      "neg": 142,
+      "avg_rating": 2.52
+    },
+    "money_movement": {
+      "label": "Withdrawals, add money and US stock funding",
+      "reviews": 179,
+      "neg": 116,
+      "avg_rating": 2.25
+    },
+    "features": {
+      "label": "Feature and chart requests",
+      "reviews": 336,
+      "neg": 88,
+      "avg_rating": 3.63
+    }
+  },
+  "charges_breakdown": {
+    "mention_brokerage": 94,
+    "say_hidden_not_shown_or_confusing": 25,
+    "fno_charges": 15,
+    "mtf_interest_or_pledge": 12,
+    "dp_charge_named": 5
+  },
+  "weekly_volume": {
+    "note": "week 1 starts 2026-09-11; values are [all reviews, 1-2 star reviews]; week 12 includes 2026-12-03",
+    "1": [
+      1041,
+      121
+    ],
+    "2": [
+      1059,
+      157
+    ],
+    "3": [
+      930,
+      108
+    ],
+    "4": [
+      889,
+      106
+    ],
+    "5": [
+      848,
+      80
+    ],
+    "6": [
+      915,
+      108
+    ],
+    "7": [
+      1016,
+      114
+    ],
+    "8": [
+      869,
+      112
+    ],
+    "9": [
+      967,
+      87
+    ],
+    "10": [
+      826,
+      93
+    ],
+    "11": [
+      794,
+      82
+    ],
+    "12": [
+      769,
+      85
+    ]
+  },
+  "privacy": "Reviewer names, review IDs, profile images and reply text were not stored. Emails, phone numbers and long digit strings in text are masked.",
+  "neg_reviews_with_5_plus_words": 937,
+  "neg_reviews_in_top3_themes": 488,
+  "last_7_days": {
+    "from": "2026-11-27",
+    "to": "2026-12-03",
+    "reviews": 769,
+    "neg": 85
+  }
+}
