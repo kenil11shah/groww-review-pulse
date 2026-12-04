@@ -106,6 +106,8 @@ Without any keys the app still works: wording is rule-based and the two actions 
 5. Deploy > New deployment > Web app. Execute as **Me**, access **Anyone**. Copy the URL.
 6. On Vercel add `APPS_SCRIPT_URL` and `APPS_SCRIPT_SECRET`, then redeploy.
 
+Vercel only reads new environment variables on the next deployment, so always redeploy after adding or changing one.
+
 The script only accepts requests that carry the secret, and Gmail drafts are created with `GmailApp.createDraft`, which cannot send.
 
 ### Deploying on Vercel
