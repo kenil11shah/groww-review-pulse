@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-04",
+  "dataset": {
+    "total": 10923,
+    "from": "2026-09-11",
+    "to": "2026-12-03",
+    "avg": 4.43,
+    "neg": 1253,
+    "negText": 937,
+    "top3Neg": 488,
+    "sampleSize": 185,
+    "source": "bundled"
+  },
+  "themes": [
+    {
+      "id": "app_reliability",
+      "label": "App speed, bugs and order execution",
+      "reviews": 319,
+      "neg": 227,
+      "avg_rating": 1.98
+    },
+    {
+      "id": "customer_support",
+      "label": "Customer support response",
+      "reviews": 278,
+      "neg": 211,
+      "avg_rating": 1.85
+    },
+    {
+      "id": "charges",
+      "label": "Charges and deductions",
+      "reviews": 248,
+      "neg": 142,
+      "avg_rating": 2.52
+    },
+    {
+      "id": "money_movement",
+      "label": "Withdrawals, add money and US stock funding",
+      "reviews": 179,
+      "neg": 116,
+      "avg_rating": 2.25
+    },
+    {
+      "id": "features",
+      "label": "Feature and chart requests",
+      "reviews": 336,
+      "neg": 88,
+      "avg_rating": 3.63
+    }
+  ],
+  "top_themes": [
+    {
+      "rank": 1,
+      "id": "app_reliability",
+      "label": "App speed, bugs and order execution",
+      "reviews": 319,
+      "neg": 227,
+      "summary": "freezes and lag in market hours, delayed exits and stop-losses"
+    },
+    {
+      "rank": 2,
+      "id": "customer_support",
+      "label": "Customer support response",
+      "reviews": 278,
+      "neg": 211,
+      "summary": "tickets open for days, with \"reinstall the app\" as the usual reply"
+    },
+    {
+      "rank": 3,
+      "id": "charges",
+      "label": "Charges and deductions",
+      "reviews": 248,
+      "neg": 142,
+      "summary": "full charges are not visible before a sell, so the amount credited surprises users"
+    }
+  ],
+  "quotes": [
+    {
+      "theme": "app_reliability",
+      "review_id": "R121",
+      "rating": 1,
+      "date": "2026-10-23",
+      "text": "The app frequently freezes or stops working during live market hours, especially when I need to exit a position urgently."
+    },
+    {
+      "theme": "customer_support",
+      "review_id": "R165",
+      "rating": 1,
+      "date": "2026-09-21",
+      "text": "Worst customer care service, no reply for last few of my complaints till now"
+    },
+    {
+      "theme": "charges",
+      "review_id": "R082",
+      "rating": 3,
+      "date": "2026-11-09",
+      "text": "Whenever I sell stocks, the per-order charges and other deductions are not clearly displayed."
+    }
+  ],
+  "identified_fee_issue": {
+    "id": "stock_trade_charges",
+    "title": "What gets deducted when you buy or sell shares",
+    "summary": "Users see a lower amount than expected after selling shares because brokerage, the DP charge on sells and statutory levies (STT, stamp duty, exchange and SEBI fees, GST) are not seen together before the order.",
+    "charge_reviews": 248,
+    "trade_charge_reviews": 26,
+    "signals": {
+      "not_shown_or_unclear": 9,
+      "sell_deductions": 8,
+      "brokerage_level": 15,
+      "dp_charge": 1,
+      "statutory_taxes": 7,
+      "mtf_or_pledge": 4
+    },
+    "evidence_review_ids": [
+      "R180",
+      "R082",
+      "R168",
+      "R042",
+      "R081"
+    ],
+    "signals_full_window": {
+      "mention_brokerage": 94,
+      "say_hidden_not_shown_or_confusing": 25,
+      "fno_charges": 15,
+      "mtf_interest_or_pledge": 12,
+      "dp_charge_named": 5
+    }
+  },
+  "weekly_pulse_words": 247,
+  "writer": "rules"
+}
