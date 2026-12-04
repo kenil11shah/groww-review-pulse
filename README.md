@@ -12,7 +12,7 @@ It then does two actions through its own **MCP server**, and only after I approv
 - appends a dated entry to a Google Doc
 - saves a Gmail draft with the subject `Weekly Product Pulse + Customer Clarification — <date>` (never sent)
 
-**Live app:** _add your Vercel link here after deploying_
+**Live app:** https://groww-review-pulse-rho.vercel.app
 
 ## What I found (week ending 3 Dec 2026)
 
