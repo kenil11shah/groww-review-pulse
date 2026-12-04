@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groww Review Pulse</title>
+<meta name="description" content="Weekly product pulse and fee explainer from Groww Play Store reviews, with approval-gated Google Doc and Gmail draft actions over MCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f5; --card: #ffffff; --ink: #16201c; --muted: #5d6a64; --line: #e3e7e4;
+    --accent: #0a8f6a; --accent-soft: #e5f4ee; --warn: #b4540a; --warn-soft: #fdf1e6; --bad: #b42318;
+    --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 Inter, system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { background: var(--ink); color: #fff; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header .wrap { padding-top: 26px; padding-bottom: 22px; }
+  header h1 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
+  header p { margin: 6px 0 0; color: #b9c7c0; max-width: 720px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .chip { font-size: 12px; padding: 3px 10px; border-radius: 99px; background: #26332d; color: #d6e2dc; }
+  .chip.on { background: #0f5c45; color: #d9fbe9; }
+  .chip.off { background: #4a3a22; color: #ffe2bd; }
+  main { padding: 22px 0 60px; display: grid; gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; min-width: 0; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 0 0 8px; }
+  .step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; margin-right: 8px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  label.opt { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; flex: 1 1 280px; }
+  label.opt small { color: var(--muted); display: block; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 9px; padding: 10px 16px; cursor: pointer; background: var(--accent); color: #fff; }
+  button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td, th { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .bar { height: 8px; background: var(--accent-soft); border-radius: 4px; overflow: hidden; min-width: 60px; }
+  .bar i { display: block; height: 100%; background: var(--accent); }
+  tr.top td:first-child { font-weight: 600; }
+  .tag { font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 600; margin-left: 6px; }
+  blockquote { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: #fafbfa; }
+  blockquote small { display: block; color: var(--muted); margin-top: 2px; }
+  .md h1 { font-size: 18px; margin: 0 0 4px; } .md h2 { font-size: 14px; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 14px 0 4px; }
+  .md p, .md li { margin: 3px 0; } .md ol, .md ul { padding-left: 20px; margin: 4px 0; }
+  .md blockquote { font-style: italic; }
+  .count { font-family: var(--mono); font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+  .count.bad { background: #fde8e7; color: var(--bad); }
+  .action { border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; min-width: 0; }
+  .action.pending { border-color: var(--warn); background: var(--warn-soft); }
+  .action.done { border-color: var(--accent); background: var(--accent-soft); }
+  pre { font-family: var(--mono); font-size: 12px; white-space: pre-wrap; word-break: break-word; background: #0f1714; color: #d7e6df; padding: 12px; border-radius: 8px; max-height: 320px; overflow: auto; margin: 0; }
+  .preview { background: #fff; border: 1px dashed var(--warn); border-radius: 8px; padding: 12px; max-height: 360px; overflow: auto; font-size: 13px; }
+  .gate { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  details summary { cursor: pointer; font-weight: 600; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+  .md, .preview, blockquote, td { overflow-wrap: anywhere; }
+  .err { color: var(--bad); font-weight: 600; }
+  footer { color: var(--muted); font-size: 13px; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Groww Review Pulse</h1>
+    <p>Turns Play Store reviews into a weekly product pulse and a facts-only fee explainer, then writes them to a Google Doc and a Gmail draft. Nothing is written until you approve it.</p>
+    <div class="chips" id="chips"><span class="chip">Checking setup...</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2><span class="step">1</span>Reviews</h2>
+    <div class="row">
+      <label class="opt"><input type="radio" name="src" value="bundled" checked>
+        <span><b>Groww Play Store reviews (bundled)</b><small>10,923 public reviews, 11 Sep to 3 Dec 2026. Counts use all of them, quotes come from a 185-review sample with names removed. <a href="reviews_sample.csv" target="_blank" rel="noopener">View sample CSV</a></small></span></label>
+      <label class="opt"><input type="radio" name="src" value="upload">
+        <span><b>Upload your own CSV</b><small>Needs a <code>text</code> (or <code>review</code>) column. <code>rating</code> and <code>date</code> help. Only the last 12 weeks are used.</small>
+        <input type="file" id="file" accept=".csv,text/csv" style="margin-top:6px"></span></label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button id="run">Run analysis</button>
+      <label class="small muted"><input type="checkbox" id="llm" checked> Use Gemini for wording (falls back to rules)</label>
+      <span id="runStatus" class="small muted"></span>
+    </div>
+  </section>
+
+  <div id="results" hidden>
+    <section class="card" style="margin-bottom:18px">
+      <h2><span class="step">2</span>Themes and quotes</h2>
+      <p class="small muted" id="datasetLine"></p>
+      <div class="grid2">
+        <div style="min-width:0">
+          <h3>Themes (max 5)</h3>
+          <div style="overflow-x:auto"><table id="themeTable"></table></div>
+          <p class="small muted">Ranked by 1-2 star reviews. A review can match more than one theme.</p>
+        </div>
+        <div style="min-width:0">
+          <h3>Real user quotes</h3>
+          <div id="quotes"></div>
+          <p class="small muted">Each quote is checked word for word against the review it came from.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid2" style="margin-bottom:18px">
+      <section class="card">
+        <h2>Weekly product pulse <span class="count" id="pulseCount"></span></h2>
+        <div class="md" id="pulse"></div>
+        <p class="small muted" id="writer"></p>
+      </section>
+      <section class="card">
+        <h2>Fee explainer <span class="count" id="bulletCount"></span></h2>
+        <p class="small"><b>Confusion found in reviews:</b> <span id="feeIssue"></span></p>
+        <div class="md" id="fee"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2><span class="step">3</span>Actions (need your approval)</h2>
+      <p class="small muted">Each button first asks the MCP server for a preview. The server returns the exact content and a one-time approval token and writes nothing. Read it, tick the box, then approve.</p>
+      <div class="grid2">
+        <div class="action" id="act-doc">
+          <h3>Append to Google Doc</h3>
+          <p class="small muted">Adds {date, top_themes, weekly_pulse, identified_fee_issue, explanation_bullets, source_links}.</p>
+          <div><button data-tool="append_to_doc" class="preview-btn">Preview entry</button></div>
+          <div class="slot"></div>
+        </div>
+        <div class="action" id="act-mail">
+          <h3>Create Gmail draft</h3>
+          <p class="small muted">Saves a draft only. It is never sent.</p>
+          <div><button data-tool="create_email_draft" class="preview-btn">Preview draft</button></div>
+          <div class="slot"></div>
+        </div>
+      </div>
+      <details style="margin-top:16px">
+        <summary>MCP log (JSON-RPC requests and responses)</summary>
+        <pre id="log" style="margin-top:8px"></pre>
+      </details>
+    </section>
+  </div>
+
+  <footer>Built by Kenil Shah for the NextLeap PM Fellowship (Milestone 5). Reviews are public Google Play reviews. Fee facts come from Groww's pricing page and NSE. Not investment advice.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
